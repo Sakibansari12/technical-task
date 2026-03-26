@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity Logs</title>
+</head>
+<body>
+
+<h2>Logs</h2>
+<button onclick="loadLogs()">Load Logs</button>
+<pre id="logs"></pre>
+
+<h2>Anomalies</h2>
+<button onclick="loadAnomalies()">Check</button>
+<pre id="anomalies"></pre>
+
+<script>
+function loadLogs() {
+    fetch('../api/logs.php?limit=10')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('logs').innerText = JSON.stringify(data, null, 2);
+        });
+}
+
+function loadAnomalies() {
+    fetch('../api/anomalies.php')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('anomalies').innerText = JSON.stringify(data, null, 2);
+        });
+}
+</script>
+
+</body>
+</html>

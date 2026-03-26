@@ -1,0 +1,51 @@
+# Activity Tracking System
+
+
+
+
+
+
+
+
+1. Import database.sql
+2. Update DB credentials
+3. Run project on localhost
+
+
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(150),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE activity_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    action VARCHAR(255) NOT NULL,
+    metadata JSON,
+    ip_address VARCHAR(45),
+    user_agent TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+);
+
+CREATE TABLE api_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ip_address VARCHAR(45),
+    request_count INT DEFAULT 1,
+    last_request TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+POST /api/log.php  
+GET /api/logs.php  
+GET /api/top-users.php  
+GET /api/anomalies.php  
+
+- Activity Logging
+- Dynamic Filtering
+- Rate Limiting
+- Caching
+- Anomaly Detection
